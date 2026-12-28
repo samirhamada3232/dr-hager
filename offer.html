@@ -56,6 +56,19 @@
 </head>
 <body class="bg-porcelain text-ink antialiased">
 
+  <!-- تنبيه: طلب اتعمل ولسه ما اتبعتش على واتساب -->
+  <div id="pending-order-banner" class="hidden bg-sandgold text-sage-dark text-xs sm:text-sm font-bold">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <button id="pending-order-open" type="button" class="flex items-center gap-2 text-right leading-snug">
+        <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+        <span id="pending-order-text"></span>
+      </button>
+      <button id="pending-order-dismiss" type="button" aria-label="إخفاء" class="p-1 shrink-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- Minimal Offer Bar (No Distractions) -->
   <div class="bg-sage text-porcelain text-xs sm:text-sm py-2.5 px-4 text-center font-bold">
     عرض الإطلاق: 3 عبوات + عبوة رابعة هدية بـ 600 ج.م بدل 800 ج.م (خصم 25%)
@@ -227,8 +240,8 @@
                 <span>الدفع عند الاستلام</span>
               </label>
               <label class="flex items-center gap-2 rounded-xl border border-sage/20 bg-white px-3.5 py-3 cursor-pointer">
-                <input type="radio" name="opay" value="إنستاباي / محفظة إلكترونية" class="accent-sage" />
-                <span>إنستاباي / محفظة</span>
+                <input type="radio" name="opay" value="إنستاباي / فودافون كاش" class="accent-sage" />
+                <span>إنستاباي / فودافون كاش</span>
               </label>
             </div>
             <div id="o-epay-details" class="hidden mt-3 rounded-2xl bg-white border border-sandgold/50 p-3.5 space-y-2.5 text-xs">
@@ -241,7 +254,7 @@
               </div>
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="font-extrabold text-sage">محفظة إلكترونية — باسم هاجر</div>
+                  <div class="font-extrabold text-sage">فودافون كاش — باسم هاجر</div>
                   <div class="font-bold text-ink mt-0.5" dir="ltr">01061315779</div>
                 </div>
                 <button type="button" data-copy="01061315779" class="o-copy-btn bg-eucalyptus text-sage font-bold px-3 py-1.5 rounded-full shrink-0">نسخ</button>
@@ -313,7 +326,15 @@
   <footer class="bg-sage-dark text-eucalyptus/80 text-center text-xs py-7 px-4 space-y-2">
     <p class="font-bold text-porcelain">© 2026 Dr Hager — جميع الحقوق محفوظة</p>
     <p>خدمة العملاء والمتابعة الطبية متاحة على مدار 24 ساعة • واتساب <span dir="ltr">01279459226</span></p>
-    <p><a href="index.html" class="underline hover:text-porcelain">تصفحي المتجر الرئيسي</a></p>
+    <p class="space-x-3 space-x-reverse">
+      <a href="index.html" class="underline hover:text-porcelain">تصفحي المتجر الرئيسي</a>
+      <span>•</span>
+      <a href="return-policy.html" class="underline hover:text-porcelain">سياسة الاستبدال والاسترجاع</a>
+      <span>•</span>
+      <a href="privacy.html" class="underline hover:text-porcelain">سياسة الخصوصية</a>
+      <span>•</span>
+      <a href="terms.html" class="underline hover:text-porcelain">الشروط والأحكام</a>
+    </p>
   </footer>
 
   <!-- Confirmation Modal -->
@@ -384,7 +405,7 @@
     });
     document.querySelectorAll('input[name="opay"]').forEach((r) => {
       r.addEventListener('change', () => {
-        document.getElementById('o-epay-details').classList.toggle('hidden', !(r.value === 'إنستاباي / محفظة إلكترونية' && r.checked));
+        document.getElementById('o-epay-details').classList.toggle('hidden', !(r.value === 'إنستاباي / فودافون كاش' && r.checked));
       });
     });
     document.querySelectorAll('.o-copy-btn').forEach((btn) => {
@@ -395,8 +416,52 @@
         setTimeout(() => btn.textContent = 'نسخ', 1800);
       });
     });
+    // حفظ الطلب على جهاز العميلة لحد ما تبعته على واتساب
+    const PENDING_ORDER_KEY = 'dr_hager_pending_order_v1';
+    let lastOfferOrder = null;
+    function savePendingOrder(order) {
+      try { localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+    }
+    function readPendingOrder() {
+      try {
+        const raw = localStorage.getItem(PENDING_ORDER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function markPendingOrderSent() {
+      try {
+        const o = readPendingOrder();
+        if (o) { o.sent = true; localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(o)); }
+      } catch (e) {}
+    }
+    function renderPendingBanner() {
+      const bannerEl = document.getElementById('pending-order-banner');
+      if (!bannerEl) return;
+      const o = readPendingOrder();
+      if (o && !o.sent) {
+        const txt = document.getElementById('pending-order-text');
+        if (txt) txt.textContent = `طلبك #${o.orderId} لسه ما اتبعتش على واتساب — اضغطي لإكماله`;
+        bannerEl.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons({ nodes: [bannerEl] });
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+    }
+    function showOfferOrder(order) {
+      document.getElementById('o-order-id').textContent = '#' + order.orderId;
+      document.getElementById('o-wa-link').href = 'https://wa.me/' + window.DR_HAGER_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(order.message);
+      const m = document.getElementById('o-success');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function openPendingOrder() {
+      const o = readPendingOrder();
+      if (!o) return;
+      lastOfferOrder = o;
+      showOfferOrder(o);
+    }
     document.getElementById('offer-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (lastOfferOrder) { showOfferOrder(lastOfferOrder); return; }
       if (!ok1()) { document.getElementById('o-phone').focus(); return; }
       if (!ok2()) { document.getElementById('o-phone2').focus(); return; }
       const orderId = 'DH-' + Math.floor(10000 + Math.random() * 90000);
@@ -409,7 +474,7 @@
       const pay = (document.querySelector('input[name="opay"]:checked') || {}).value || 'الدفع عند الاستلام';
       const picks = [1, 2, 3, 4].map((n) => document.getElementById('b' + n).value);
       const total = 600 + ship;
-      const msg = `طلب جديد (بوكس التوفير) — Dr Hager\nرقم الطلب: #${orderId}\n\nالاسم: ${name}\nالموبايل: ${phone}${phone2 ? '\nرقم إضافي: ' + phone2 : ''}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nطريقة الدفع: ${pay}\n\nالعبوات:\n1) ${picks[0]}\n2) ${picks[1]}\n3) ${picks[2]}\n4) الهدية: ${picks[3]}\n\nسعر البوكس: 600 ج.م\nالشحن (${gov}): ${ship} ج.م\nالإجمالي النهائي: ${total} ج.م${pay === 'إنستاباي / محفظة إلكترونية' ? '\n(سأرسل صورة إيصال التحويل للتأكيد)' : ''}`;
+      const msg = `طلب جديد (بوكس التوفير) — Dr Hager\nرقم الطلب: #${orderId}\n\nالاسم: ${name}\nالموبايل: ${phone}${phone2 ? '\nرقم إضافي: ' + phone2 : ''}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nطريقة الدفع: ${pay}\n\nالعبوات:\n1) ${picks[0]}\n2) ${picks[1]}\n3) ${picks[2]}\n4) الهدية: ${picks[3]}\n\nسعر البوكس: 600 ج.م\nالشحن (${gov}): ${ship} ج.م\nالإجمالي النهائي: ${total} ج.م${pay === 'إنستاباي / فودافون كاش' ? '\n(سأرسل صورة إيصال التحويل للتأكيد)' : ''}`;
       if (window.DR_HAGER_CONFIG.googleSheetWebhookUrl) {
         try {
           fetch(window.DR_HAGER_CONFIG.googleSheetWebhookUrl, {
@@ -419,10 +484,19 @@
         } catch (err) {}
       }
       trackEvent('Lead', { content_name: orderId, value: total, currency: 'EGP' });
-      document.getElementById('o-order-id').textContent = '#' + orderId;
-      document.getElementById('o-wa-link').href = 'https://wa.me/' + window.DR_HAGER_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(msg);
-      const m = document.getElementById('o-success');
-      m.classList.remove('hidden'); m.classList.add('flex');
+      lastOfferOrder = { orderId, message: msg, createdAt: new Date().toISOString(), sent: false };
+      savePendingOrder(lastOfferOrder);
+      renderPendingBanner();
+      showOfferOrder(lastOfferOrder);
+    });
+    // أي تعديل في الفورم يسمح بطلب جديد
+    ['input', 'change'].forEach((ev) => {
+      document.getElementById('offer-form').addEventListener(ev, () => { lastOfferOrder = null; });
+    });
+    document.getElementById('o-wa-link').addEventListener('click', () => { markPendingOrderSent(); renderPendingBanner(); });
+    document.getElementById('pending-order-open').addEventListener('click', openPendingOrder);
+    document.getElementById('pending-order-dismiss').addEventListener('click', () => {
+      document.getElementById('pending-order-banner').classList.add('hidden');
     });
     ['o-success-close', 'o-success-bg'].forEach((id) => {
       document.getElementById(id).addEventListener('click', () => {
@@ -441,6 +515,7 @@
       obs.observe(el);
     });
     lucide.createIcons();
+    renderPendingBanner();
   </script>
 </body>
 </html>
