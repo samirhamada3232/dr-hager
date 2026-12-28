@@ -436,7 +436,7 @@
                     <span class="text-base text-eucalyptus/70 line-through">800 ج.م</span>
                     <span class="text-xs font-bold bg-sandgold/20 text-sandgold px-2.5 py-0.5 rounded-full">خصم 25%</span>
                   </div>
-                  <div class="text-[11px] font-bold text-sandgold mt-1">يعني العبوة واقفة عليكِ بـ 150 ج.م بس بدل 210 ج.م</div>
+                  <div class="text-[11px] font-bold text-sandgold mt-1">يعني العبوة واقفة عليكِ بـ 150 ج.م بس بدل 200 ج.م</div>
                 </div>
                 <button id="add-bundle-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-sandgold hover:bg-sandgold-dark text-sage-dark font-extrabold text-sm sm:text-base px-7 py-4 rounded-full transition shadow-lg whitespace-nowrap">
                   <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -1423,7 +1423,7 @@
                     <span class="text-xl font-extrabold text-ink">${p.price} ج.م</span>
                     <span class="text-xs text-ink-muted line-through">${p.oldPrice} ج.م</span>
                   </div>
-                  ${p.isBundle ? '<div class="text-[11px] font-bold text-sandgold-dark mt-0.5">العبوة بـ 150 ج.م بس بدل 210 ج.م</div>' : '<div class="text-[11px] text-transparent mt-0.5 select-none">.</div>'}
+                  ${p.isBundle ? '<div class="text-[11px] font-bold text-sandgold-dark mt-0.5">العبوة بـ 150 ج.م بس بدل 200 ج.م</div>' : '<div class="text-[11px] text-transparent mt-0.5 select-none">.</div>'}
                 </div>
                 <button type="button" data-action="${p.isBundle ? 'scroll-bundle' : 'add-product'}" data-id="${p.id}" class="w-full py-3 rounded-full text-xs sm:text-sm font-extrabold transition ${p.isBundle ? 'bg-sandgold hover:bg-sandgold-dark text-sage-dark' : 'bg-sage hover:bg-sage-dark text-porcelain'}">
                   ${p.isBundle ? 'احصلي على بوكس التوفير' : 'اطلبي الآن'}
