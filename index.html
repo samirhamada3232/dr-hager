@@ -272,7 +272,7 @@
 
             <!-- Hero CTAs -->
             <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
-              <a href="#bundle" class="inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-porcelain font-extrabold text-sm sm:text-base px-7 py-3.5 sm:py-4 rounded-full transition shadow-lg shadow-sage/20">
+              <a href="offer.html" class="inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-porcelain font-extrabold text-sm sm:text-base px-7 py-3.5 sm:py-4 rounded-full transition shadow-lg shadow-sage/20">
                 <i data-lucide="sparkles" class="w-4 h-4 text-sandgold"></i>
                 اطلبي بوكس التوفير — 600 ج.م
               </a>
@@ -436,6 +436,7 @@
                     <span class="text-base text-eucalyptus/70 line-through">800 ج.م</span>
                     <span class="text-xs font-bold bg-sandgold/20 text-sandgold px-2.5 py-0.5 rounded-full">خصم 25%</span>
                   </div>
+                  <div class="text-[11px] font-bold text-sandgold mt-1">يعني العبوة واقفة عليكِ بـ 150 ج.م بس بدل 210 ج.م</div>
                 </div>
                 <button id="add-bundle-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-sandgold hover:bg-sandgold-dark text-sage-dark font-extrabold text-sm sm:text-base px-7 py-4 rounded-full transition shadow-lg whitespace-nowrap">
                   <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -883,7 +884,7 @@
         <span class="text-[11px] text-ink-muted line-through">800 ج.م</span>
       </div>
     </div>
-    <a href="#bundle" class="bg-sage hover:bg-sage-dark text-porcelain text-xs font-extrabold px-5 py-2.5 rounded-full transition whitespace-nowrap">
+    <a href="offer.html" class="bg-sage hover:bg-sage-dark text-porcelain text-xs font-extrabold px-5 py-2.5 rounded-full transition whitespace-nowrap">
       اطلبي البوكس الآن
     </a>
   </div>
@@ -907,6 +908,15 @@
       <div class="bg-eucalyptus/60 px-6 py-2.5 text-xs font-bold text-sage flex items-center justify-center gap-1.5 border-b border-sage/10">
         <i data-lucide="truck" class="w-4 h-4 text-sage"></i>
         شحن لكل محافظات مصر (يبدأ من 75 ج.م)
+      </div>
+
+      <!-- Smart Bundle Upsell (shown only when no bundle in cart) -->
+      <div id="cart-upsell-banner" class="hidden mx-6 mt-4 rounded-2xl bg-sandgold-soft border border-sandgold/40 p-3.5 flex items-center justify-between gap-3">
+        <div class="text-[11px] leading-snug text-ink">
+          <span class="font-extrabold text-sage block">وفّري أكتر مع بوكس التوفير!</span>
+          <span>4 عبوات بـ 600 ج.م (العبوة بـ 150 ج.م بس)</span>
+        </div>
+        <button id="cart-upsell-btn" type="button" class="bg-sage hover:bg-sage-dark text-porcelain text-[11px] font-bold px-3 py-1.5 rounded-full transition shrink-0">عرض البوكس</button>
       </div>
 
       <!-- Cart Body -->
@@ -1122,6 +1132,11 @@
       <button id="close-success-btn" type="button" class="text-xs font-bold text-ink-muted hover:text-sage transition">رجوع للمتجر</button>
     </div>
   </div>
+
+  <!-- Floating Quick WhatsApp Consultation Button -->
+  <a href="https://wa.me/201279459226?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Dr%20Hager%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener" aria-label="استشارة واتساب" class="fixed bottom-20 left-4 sm:bottom-6 sm:left-6 z-30 w-12 h-12 rounded-full bg-sage hover:bg-sage-dark text-porcelain shadow-xl shadow-sage/25 flex items-center justify-center border border-sandgold/40 transition hover:scale-105">
+    <i data-lucide="message-circle" class="w-5 h-5 text-sandgold"></i>
+  </a>
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none"></div>
@@ -1403,9 +1418,12 @@
               <p class="text-[11px] font-bold text-sandgold-dark mt-1">${p.areas}</p>
               <p class="text-xs text-ink-muted leading-relaxed mt-2.5 flex-1">${p.desc}</p>
               <div class="pt-4 mt-4 border-t border-sage/10">
-                <div class="flex items-baseline gap-2 mb-3.5">
-                  <span class="text-xl font-extrabold text-ink">${p.price} ج.م</span>
-                  <span class="text-xs text-ink-muted line-through">${p.oldPrice} ج.م</span>
+                <div class="mb-3.5">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xl font-extrabold text-ink">${p.price} ج.م</span>
+                    <span class="text-xs text-ink-muted line-through">${p.oldPrice} ج.م</span>
+                  </div>
+                  ${p.isBundle ? '<div class="text-[11px] font-bold text-sandgold-dark mt-0.5">العبوة بـ 150 ج.م بس بدل 210 ج.م</div>' : '<div class="text-[11px] text-transparent mt-0.5 select-none">.</div>'}
                 </div>
                 <button type="button" data-action="${p.isBundle ? 'scroll-bundle' : 'add-product'}" data-id="${p.id}" class="w-full py-3 rounded-full text-xs sm:text-sm font-extrabold transition ${p.isBundle ? 'bg-sandgold hover:bg-sandgold-dark text-sage-dark' : 'bg-sage hover:bg-sage-dark text-porcelain'}">
                   ${p.isBundle ? 'احصلي على بوكس التوفير' : 'اطلبي الآن'}
@@ -1498,6 +1516,10 @@
 
         const container = document.getElementById('cart-items-container');
         const footer = document.getElementById('cart-footer');
+
+        const upsellEl = document.getElementById('cart-upsell-banner');
+        const hasBundle = cart.some((item) => String(item.key).startsWith('bundle'));
+        if (upsellEl) upsellEl.classList.toggle('hidden', cart.length === 0 || hasBundle);
 
         if (cart.length === 0) {
           footer.classList.add('hidden');
@@ -1605,6 +1627,13 @@
       // Cart button bindings
       document.getElementById('open-cart-btn').addEventListener('click', openCart);
       document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+      const upsellBtn = document.getElementById('cart-upsell-btn');
+      if (upsellBtn) {
+        upsellBtn.addEventListener('click', () => {
+          closeCart();
+          window.location.href = 'offer.html';
+        });
+      }
       document.getElementById('cart-backdrop').addEventListener('click', closeCart);
       document.getElementById('cart-items-container').addEventListener('click', (e) => {
         const rm = e.target.closest('[data-remove]');
@@ -1630,7 +1659,7 @@
         if (actionBtn) {
           const action = actionBtn.dataset.action;
           if (action === 'scroll-bundle') {
-            document.getElementById('bundle').scrollIntoView({ behavior: 'smooth' });
+            window.location.href = 'offer.html';
             return;
           }
           if (action === 'add-product') {
@@ -1669,7 +1698,9 @@
           price: 600,
           details: summary
         });
-        openCart();
+        trackEvent('InitiateCheckout', { value: getCartTotal(), currency: 'EGP', num_items: getCartCount() });
+        updateCheckoutTotals();
+        openModal('checkout-modal');
       });
 
       // Finder bindings
