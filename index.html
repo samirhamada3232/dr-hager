@@ -833,7 +833,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-sage-dark text-porcelain/90 pt-14 pb-52 sm:pb-44">
+  <footer class="bg-sage-dark text-porcelain/90 pt-14 pb-24 sm:pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-porcelain/10">
         <!-- Brand -->
@@ -2183,6 +2183,19 @@
       }
       window.addEventListener('scroll', sync, { passive: true });
       sync();
+      var footer = document.querySelector('footer');
+      var floats = [btn, document.querySelector('a[aria-label="استشارة واتساب"]')].filter(Boolean);
+      function setFooterHidden(hide) {
+        floats.forEach(function (el) {
+          el.classList.toggle('opacity-0', hide);
+          el.classList.toggle('pointer-events-none', hide);
+        });
+      }
+      if (footer && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { setFooterHidden(en.isIntersecting); });
+        }, { threshold: 0 }).observe(footer);
+      }
       btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       });
