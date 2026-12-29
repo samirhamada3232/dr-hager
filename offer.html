@@ -361,7 +361,7 @@
       whatsappNumber: '201279459226',
       metaPixelId: '',
       tiktokPixelId: '',
-      googleSheetWebhookUrl: ''
+      googleSheetWebhookUrl: 'https://script.google.com/macros/s/AKfycbyyDGl-x4MweBVUySNn8eV2E4xL911G22I-WuaA2ryBeGDeoAwPNCtkzBSO9N-Jx8sT/exec'
     };
     const SHIPPING_RATES = {
       'القاهرة': 75, 'الجيزة': 75,
@@ -479,7 +479,7 @@
         try {
           fetch(window.DR_HAGER_CONFIG.googleSheetWebhookUrl, {
             method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address: addr, paymentMethod: pay, items: [{ name: 'بوكس التوفير', qty: 1, details: picks.join(' | ') }], subtotal: 600, shipping: ship, total })
+            body: JSON.stringify({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address: addr, paymentMethod: pay, items: [{ name: 'بوكس التوفير', qty: 1, details: picks.join(' | ') }], subtotal: 600, shipping: ship, total, coupon: '', notes: '', page: 'العرض' })
           }).catch(() => {});
         } catch (err) {}
       }

@@ -1172,7 +1172,7 @@
       whatsappNumber: '201279459226',
       metaPixelId: '',          // مثال: '123456789012345' (اتركه فارغاً الآن)
       tiktokPixelId: '',        // مثال: 'CXXXXXXXXXXXXX' (اتركه فارغاً الآن)
-      googleSheetWebhookUrl: '' // رابط Google Apps Script Web App لحفظ الطلبات تلقائياً
+      googleSheetWebhookUrl: 'https://script.google.com/macros/s/AKfycbyyDGl-x4MweBVUySNn8eV2E4xL911G22I-WuaA2ryBeGDeoAwPNCtkzBSO9N-Jx8sT/exec' // رابط Google Apps Script Web App لحفظ الطلبات تلقائياً
     };
 
     function trackEvent(eventName, payload) {
@@ -1895,7 +1895,7 @@
         window.__lastOrderSummary = message;
         document.getElementById('order-id-display').textContent = '#' + orderId;
         document.getElementById('whatsapp-order-link').href = 'https://wa.me/' + window.DR_HAGER_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
-        sendOrderToWebhook({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address, paymentMethod: pay, items: cart, subtotal: sub, shipping: ship, total: grand, createdAt: new Date().toISOString() });
+        sendOrderToWebhook({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address, paymentMethod: pay, items: cart, subtotal: sub, shipping: ship, total: grand, coupon: '', notes: '', page: 'الرئيسية', createdAt: new Date().toISOString() });
         trackEvent('Lead', { content_name: orderId, value: grand, currency: 'EGP' });
         savePendingOrder({ orderId, message, createdAt: new Date().toISOString(), sent: false });
         renderPendingBanner();
