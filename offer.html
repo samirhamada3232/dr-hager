@@ -134,7 +134,7 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-sage mt-1">اختاري عبواتك وسجّلي بيانات التوصيل</h2>
         </div>
 
-        <form id="offer-form" class="bg-porcelain rounded-[2rem] border border-sage/15 shadow-xl shadow-sage/5 p-5 sm:p-8 space-y-5">
+        <form id="offer-form" novalidate class="bg-porcelain rounded-[2rem] border border-sage/15 shadow-xl shadow-sage/5 p-5 sm:p-8 space-y-5">
           <!-- Bundle Selection -->
           <div class="bg-sage rounded-2xl p-4 sm:p-5 space-y-3 text-porcelain">
             <div class="text-xs font-extrabold text-sandgold">1) اختاري الـ 3 عبوات + العبوة الرابعة الهدية:</div>
@@ -263,16 +263,31 @@
             </div>
           </div>
 
+          <!-- Coupon -->
+          <div class="rounded-2xl border border-sage/15 bg-white p-3.5">
+            <label class="block text-xs font-bold text-ink mb-2" for="o-coupon">كود الخصم (اختياري)</label>
+            <div class="flex items-center gap-2">
+              <input id="o-coupon" type="text" placeholder="مثال: FIRST10" class="flex-1 rounded-xl border border-sage/20 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage/30" />
+              <button id="o-coupon-apply" type="button" class="bg-sage hover:bg-sage-dark text-porcelain text-xs font-extrabold px-4 py-2.5 rounded-full transition">تطبيق</button>
+            </div>
+            <p id="o-coupon-msg" class="text-[11px] mt-2 hidden"></p>
+          </div>
+
           <!-- Totals -->
           <div class="bg-eucalyptus-soft rounded-2xl p-4 space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <span class="font-semibold text-ink-muted">بوكس التوفير (3 عبوات + هدية)</span>
               <span class="font-bold text-ink">600 ج.م</span>
             </div>
+            <div id="o-discount-row" class="hidden items-center justify-between">
+              <span class="font-semibold text-ink-muted">خصم <span id="o-coupon-label">FIRST10</span></span>
+              <span id="o-discount" class="font-bold text-red-600">-0 ج.م</span>
+            </div>
             <div class="flex items-center justify-between">
               <span class="font-semibold text-ink-muted">مصاريف الشحن</span>
               <span id="o-shipping" class="font-bold text-sage">اختاري المحافظة</span>
             </div>
+            <p class="text-[11px] text-ink-muted">الشحن مجاني فوق ٧٠٠ ج.م</p>
             <div class="pt-2 border-t border-sage/15 flex items-center justify-between text-sm">
               <span class="font-extrabold text-sage">الإجمالي النهائي</span>
               <span id="o-total" class="text-lg font-extrabold text-sage">600 ج.م</span>
@@ -327,6 +342,13 @@
     <p class="font-bold text-porcelain">© 2026 Dr Hager — جميع الحقوق محفوظة</p>
     <p>خدمة العملاء والمتابعة الطبية متاحة على مدار 24 ساعة • واتساب <span dir="ltr">01279459226</span></p>
     <p class="space-x-3 space-x-reverse">
+      <a href="https://www.instagram.com/hager.eg.info" target="_blank" rel="noopener" class="underline hover:text-porcelain">إنستجرام @hager.eg.info</a>
+      <span>•</span>
+      <span>الإسكندرية، مصر</span>
+      <span>•</span>
+      <a href="mailto:drhager@gmail.com" class="underline hover:text-porcelain"><span dir="ltr">drhager@gmail.com</span></a>
+    </p>
+    <p class="space-x-3 space-x-reverse">
       <a href="index.html" class="underline hover:text-porcelain">تصفحي المتجر الرئيسي</a>
       <span>•</span>
       <a href="return-policy.html" class="underline hover:text-porcelain">سياسة الاستبدال والاسترجاع</a>
@@ -336,6 +358,11 @@
       <a href="terms.html" class="underline hover:text-porcelain">الشروط والأحكام</a>
     </p>
   </footer>
+
+  <!-- Floating Quick WhatsApp Consultation Button -->
+  <a href="https://wa.me/201279459226?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Dr%20Hager%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener" aria-label="استشارة واتساب" class="fixed bottom-20 left-4 sm:bottom-6 sm:left-6 z-30 w-12 h-12 rounded-full bg-sage hover:bg-sage-dark text-porcelain shadow-xl shadow-sage/25 flex items-center justify-center border border-sandgold/40 transition hover:scale-105">
+    <i data-lucide="message-circle" class="w-5 h-5 text-sandgold"></i>
+  </a>
 
   <!-- Confirmation Modal -->
   <div id="o-success" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
@@ -398,11 +425,52 @@
     const ok1 = bindPhone('o-phone', 'o-phone-error', true);
     const ok2 = bindPhone('o-phone2', 'o-phone2-error', false);
     const govEl = document.getElementById('o-gov');
-    govEl.addEventListener('change', () => {
-      const ship = SHIPPING_RATES[govEl.value] || 0;
-      document.getElementById('o-shipping').textContent = ship ? ship + ' ج.م' : 'اختاري المحافظة';
-      document.getElementById('o-total').textContent = (600 + ship) + ' ج.م';
-    });
+    const OFFER_BASE = 600;
+    const FREE_SHIPPING_MIN = 700;
+    let appliedCoupon = '';
+    function offerDiscount() { return appliedCoupon === 'FIRST10' ? Math.round(OFFER_BASE * 0.1) : 0; }
+    function offerShipping() {
+      if (OFFER_BASE >= FREE_SHIPPING_MIN) return 0;
+      return SHIPPING_RATES[govEl.value] || 0;
+    }
+    function updateOfferTotals() {
+      const disc = offerDiscount();
+      const freeShip = OFFER_BASE >= FREE_SHIPPING_MIN;
+      const ship = offerShipping();
+      const discRow = document.getElementById('o-discount-row');
+      const discEl = document.getElementById('o-discount');
+      if (discRow && discEl) {
+        if (disc > 0) { discEl.textContent = '-' + disc + ' ج.م'; discRow.classList.remove('hidden'); discRow.classList.add('flex'); }
+        else { discRow.classList.add('hidden'); discRow.classList.remove('flex'); }
+      }
+      const shipEl = document.getElementById('o-shipping');
+      if (freeShip) shipEl.textContent = 'مجاني';
+      else shipEl.textContent = govEl.value ? ship + ' ج.م' : 'اختاري المحافظة';
+      document.getElementById('o-total').textContent = (OFFER_BASE - disc + ship) + ' ج.م';
+    }
+    govEl.addEventListener('change', updateOfferTotals);
+    (function bindOfferCoupon() {
+      const inp = document.getElementById('o-coupon');
+      const btn = document.getElementById('o-coupon-apply');
+      const msg = document.getElementById('o-coupon-msg');
+      if (!inp || !btn || !msg) return;
+      const setMsg = (text, ok) => {
+        msg.textContent = text;
+        msg.classList.remove('hidden');
+        msg.classList.toggle('text-red-600', !ok);
+        msg.classList.toggle('text-sage', ok);
+      };
+      btn.addEventListener('click', () => {
+        const code = inp.value.trim().toUpperCase();
+        if (!code) { appliedCoupon = ''; setMsg('اكتبي الكود الأول.', false); updateOfferTotals(); return; }
+        if (code === 'FIRST10') { appliedCoupon = 'FIRST10'; setMsg('تم تطبيق خصم 10% على قيمة المنتجات.', true); }
+        else { appliedCoupon = ''; setMsg('الكود غير صحيح. تأكدي من الكود وحاولي تاني.', false); }
+        updateOfferTotals();
+      });
+      inp.addEventListener('input', () => {
+        if (appliedCoupon && inp.value.trim().toUpperCase() !== appliedCoupon) { appliedCoupon = ''; msg.classList.add('hidden'); updateOfferTotals(); }
+      });
+    })();
     document.querySelectorAll('input[name="opay"]').forEach((r) => {
       r.addEventListener('change', () => {
         document.getElementById('o-epay-details').classList.toggle('hidden', !(r.value === 'إنستاباي / فودافون كاش' && r.checked));
@@ -462,6 +530,12 @@
     document.getElementById('offer-form').addEventListener('submit', (e) => {
       e.preventDefault();
       if (lastOfferOrder) { showOfferOrder(lastOfferOrder); return; }
+      const REQ = { 'o-name': 'اكتبي الاسم بالكامل.', 'o-gov': 'اختاري المحافظة.', 'o-address': 'اكتبي العنوان التفصيلي.' };
+      for (const id in REQ) {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim()) { el.setCustomValidity(REQ[id]); el.reportValidity(); el.focus(); return; }
+        if (el) el.setCustomValidity('');
+      }
       if (!ok1()) { document.getElementById('o-phone').focus(); return; }
       if (!ok2()) { document.getElementById('o-phone2').focus(); return; }
       const orderId = 'DH-' + Math.floor(10000 + Math.random() * 90000);
@@ -469,17 +543,19 @@
       const phone = document.getElementById('o-phone').value.trim();
       const phone2 = document.getElementById('o-phone2').value.trim();
       const gov = govEl.value;
-      const ship = SHIPPING_RATES[gov] || 0;
+      const disc = offerDiscount();
+      const freeShip = OFFER_BASE >= FREE_SHIPPING_MIN;
+      const ship = offerShipping();
       const addr = document.getElementById('o-address').value.trim();
       const pay = (document.querySelector('input[name="opay"]:checked') || {}).value || 'الدفع عند الاستلام';
       const picks = [1, 2, 3, 4].map((n) => document.getElementById('b' + n).value);
-      const total = 600 + ship;
-      const msg = `طلب جديد (بوكس التوفير) — Dr Hager\nرقم الطلب: #${orderId}\n\nالاسم: ${name}\nالموبايل: ${phone}${phone2 ? '\nرقم إضافي: ' + phone2 : ''}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nطريقة الدفع: ${pay}\n\nالعبوات:\n1) ${picks[0]}\n2) ${picks[1]}\n3) ${picks[2]}\n4) الهدية: ${picks[3]}\n\nسعر البوكس: 600 ج.م\nالشحن (${gov}): ${ship} ج.م\nالإجمالي النهائي: ${total} ج.م${pay === 'إنستاباي / فودافون كاش' ? '\n(سأرسل صورة إيصال التحويل للتأكيد)' : ''}`;
+      const total = OFFER_BASE - disc + ship;
+      const msg = `طلب جديد (بوكس التوفير) — Dr Hager\nرقم الطلب: #${orderId}\n\nالاسم: ${name}\nالموبايل: ${phone}${phone2 ? '\nرقم إضافي: ' + phone2 : ''}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nطريقة الدفع: ${pay}\n\nالعبوات:\n1) ${picks[0]}\n2) ${picks[1]}\n3) ${picks[2]}\n4) الهدية: ${picks[3]}\n\nسعر البوكس: 600 ج.م\n${disc > 0 ? 'خصم (' + appliedCoupon + '): -' + disc + ' ج.م\n' : ''}الشحن (${gov}): ${freeShip ? 'مجاني' : ship + ' ج.م'}\nالإجمالي النهائي: ${total} ج.م${pay === 'إنستاباي / فودافون كاش' ? '\n(سأرسل صورة إيصال التحويل للتأكيد)' : ''}`;
       if (window.DR_HAGER_CONFIG.googleSheetWebhookUrl) {
         try {
           fetch(window.DR_HAGER_CONFIG.googleSheetWebhookUrl, {
             method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address: addr, paymentMethod: pay, items: [{ name: 'بوكس التوفير', qty: 1, details: picks.join(' | ') }], subtotal: 600, shipping: ship, total, coupon: '', notes: '', page: 'العرض' })
+            body: JSON.stringify({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address: addr, paymentMethod: pay, items: [{ name: 'بوكس التوفير', qty: 1, details: picks.join(' | ') }], subtotal: OFFER_BASE - disc, shipping: ship, total, coupon: appliedCoupon, notes: '', page: 'العرض' })
           }).catch(() => {});
         } catch (err) {}
       }
@@ -491,7 +567,10 @@
     });
     // أي تعديل في الفورم يسمح بطلب جديد
     ['input', 'change'].forEach((ev) => {
-      document.getElementById('offer-form').addEventListener(ev, () => { lastOfferOrder = null; });
+      document.getElementById('offer-form').addEventListener(ev, (e) => {
+        lastOfferOrder = null;
+        if (e.target && e.target.setCustomValidity) e.target.setCustomValidity('');
+      });
     });
     document.getElementById('o-wa-link').addEventListener('click', () => { markPendingOrderSent(); renderPendingBanner(); });
     document.getElementById('pending-order-open').addEventListener('click', openPendingOrder);
