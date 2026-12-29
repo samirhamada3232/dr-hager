@@ -351,7 +351,7 @@
     </section>
   </main>
 
-  <footer class="bg-sage-dark text-eucalyptus/80 text-center text-xs pt-7 pb-52 sm:pb-28 px-4">
+  <footer class="bg-sage-dark text-eucalyptus/80 text-center text-xs py-7 px-4">
     <p class="font-bold text-porcelain">© 2026 Dr Hager — جميع الحقوق محفوظة</p>
     <div class="mt-3 flex flex-col items-center gap-2.5">
       <p class="inline-flex items-center gap-2 whitespace-nowrap"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0 text-sandgold"></i><span>خدمة العملاء والمتابعة الطبية متاحة على مدار 24 ساعة</span></p>
@@ -658,6 +658,19 @@
       }
       window.addEventListener('scroll', sync, { passive: true });
       sync();
+      var footer = document.querySelector('footer');
+      var floats = [btn, document.querySelector('a[aria-label="استشارة واتساب"]')].filter(Boolean);
+      function setFooterHidden(hide) {
+        floats.forEach(function (el) {
+          el.classList.toggle('opacity-0', hide);
+          el.classList.toggle('pointer-events-none', hide);
+        });
+      }
+      if (footer && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { setFooterHidden(en.isIntersecting); });
+        }, { threshold: 0 }).observe(footer);
+      }
       btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       });
