@@ -2,6 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1987972994984752');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1987972994984752&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>عرض بوكس التوفير — Dr Hager (3 عبوات + عبوة هدية بـ 600 ج.م)</title>
   <meta name="description" content="اطلبي بوكس التوفير من Dr Hager: 3 عبوات مقشر كريستالي + عبوة رابعة هدية بـ 600 ج.م بدل 800 ج.م (العبوة بـ 150 ج.م فقط)." />
@@ -390,7 +404,7 @@
   <script>
     window.DR_HAGER_CONFIG = {
       whatsappNumber: '201279459226',
-      metaPixelId: '',
+      metaPixelId: '1987972994984752',
       tiktokPixelId: '',
       googleSheetWebhookUrl: 'https://script.google.com/macros/s/AKfycbyyDGl-x4MweBVUySNn8eV2E4xL911G22I-WuaA2ryBeGDeoAwPNCtkzBSO9N-Jx8sT/exec'
     };
@@ -409,6 +423,50 @@
         if (window.DR_HAGER_CONFIG.tiktokPixelId && window.ttq && typeof window.ttq.track === 'function') window.ttq.track(ev, payload || {});
       } catch (e) {}
     }
+    function trackPurchase(orderId, value) {
+      try {
+        if (!orderId) return;
+        const key = 'dr_hager_purchase_' + orderId;
+        try { if (localStorage.getItem(key)) return; } catch (e) {}
+        if (window.DR_HAGER_CONFIG.metaPixelId && typeof window.fbq === 'function') {
+          window.fbq('track', 'Purchase', { value: Number(value) || 0, currency: 'EGP' }, { eventID: orderId });
+        }
+        if (window.DR_HAGER_CONFIG.tiktokPixelId && window.ttq && typeof window.ttq.track === 'function') {
+          window.ttq.track('Purchase', { value: Number(value) || 0, currency: 'EGP' });
+        }
+        try { localStorage.setItem(key, '1'); } catch (e) {}
+      } catch (e) {}
+    }
+
+    // Meta: ViewContent على صفحة العرض + InitiateCheckout أول تفاعل مع الفورم
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        if (window.DR_HAGER_CONFIG.metaPixelId && typeof window.fbq === 'function') {
+          window.fbq('track', 'ViewContent', {
+            content_ids: ['bundle'],
+            content_type: 'product',
+            content_name: 'بوكس التوفير',
+            value: OFFER_BASE,
+            currency: 'EGP'
+          });
+        }
+      } catch (e) {}
+      const of = document.getElementById('offer-form');
+      if (!of) return;
+      let firedIC = false;
+      const fireIC = function () {
+        if (firedIC) return;
+        firedIC = true;
+        try {
+          if (window.DR_HAGER_CONFIG.metaPixelId && typeof window.fbq === 'function') {
+            window.fbq('track', 'InitiateCheckout', { value: OFFER_BASE, currency: 'EGP', num_items: 1 });
+          }
+        } catch (e) {}
+      };
+      of.addEventListener('focusin', fireIC);
+      of.addEventListener('change', fireIC);
+    });
+
     function validatePhone(val, req) {
       if (!val) return req ? 'من فضلك أدخلي رقم الموبايل (11 رقم).' : '';
       if (!/^01[0125]/.test(val)) return 'يجب أن يبدأ الرقم بـ 010 أو 011 أو 012 أو 015 فقط.';
@@ -558,7 +616,7 @@
           }).catch(() => {});
         } catch (err) {}
       }
-      trackEvent('Lead', { content_name: orderId, value: total, currency: 'EGP' });
+      trackPurchase(orderId, total);
       lastOfferOrder = { orderId, message: msg, createdAt: new Date().toISOString(), sent: false };
       savePendingOrder(lastOfferOrder);
       renderPendingBanner();
