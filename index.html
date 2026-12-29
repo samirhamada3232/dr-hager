@@ -2,6 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1987972994984752');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1987972994984752&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr Hager — المقشر الكريستالي Double Duplex Peeling Serum</title>
   <meta name="description" content="المقشر الكريستالي Double Duplex بملمس مائي خفيف و3 تركيزات (20% و40% و60%) للوجه والجسم مع متابعة طبية 24 ساعة وتوصيل لكل محافظات مصر." />
@@ -1195,7 +1209,7 @@
     ===================================================================== */
     window.DR_HAGER_CONFIG = {
       whatsappNumber: '201279459226',
-      metaPixelId: '',          // مثال: '123456789012345' (اتركه فارغاً الآن)
+      metaPixelId: '1987972994984752',          // مثال: '123456789012345' (اتركه فارغاً الآن)
       tiktokPixelId: '',        // مثال: 'CXXXXXXXXXXXXX' (اتركه فارغاً الآن)
       googleSheetWebhookUrl: 'https://script.google.com/macros/s/AKfycbyyDGl-x4MweBVUySNn8eV2E4xL911G22I-WuaA2ryBeGDeoAwPNCtkzBSO9N-Jx8sT/exec' // رابط Google Apps Script Web App لحفظ الطلبات تلقائياً
     };
@@ -1208,6 +1222,21 @@
         if (window.DR_HAGER_CONFIG.tiktokPixelId && window.ttq && typeof window.ttq.track === 'function') {
           window.ttq.track(eventName, payload || {});
         }
+      } catch (e) {}
+    }
+
+    function trackPurchase(orderId, value) {
+      try {
+        if (!orderId) return;
+        const key = 'dr_hager_purchase_' + orderId;
+        try { if (localStorage.getItem(key)) return; } catch (e) {}
+        if (window.DR_HAGER_CONFIG.metaPixelId && typeof window.fbq === 'function') {
+          window.fbq('track', 'Purchase', { value: Number(value) || 0, currency: 'EGP' }, { eventID: orderId });
+        }
+        if (window.DR_HAGER_CONFIG.tiktokPixelId && window.ttq && typeof window.ttq.track === 'function') {
+          window.ttq.track('Purchase', { value: Number(value) || 0, currency: 'EGP' });
+        }
+        try { localStorage.setItem(key, '1'); } catch (e) {}
       } catch (e) {}
     }
 
@@ -1993,7 +2022,7 @@
         document.getElementById('order-id-display').textContent = '#' + orderId;
         document.getElementById('whatsapp-order-link').href = 'https://wa.me/' + window.DR_HAGER_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
         sendOrderToWebhook({ orderId, name, phone, extraPhone: phone2 || null, governorate: gov, address, paymentMethod: pay, items: cart, subtotal: sub, shipping: ship, total: grand, coupon: appliedCoupon, notes: '', page: 'الرئيسية', createdAt: new Date().toISOString() });
-        trackEvent('Lead', { content_name: orderId, value: grand, currency: 'EGP' });
+        trackPurchase(orderId, grand);
         savePendingOrder({ orderId, message, createdAt: new Date().toISOString(), sent: false });
         renderPendingBanner();
         cart = [];
@@ -2101,6 +2130,32 @@
           revealObserver.observe(el);
         });
       }
+
+      // Meta: ViewContent لما قسم المنتجات يظهر
+      (function () {
+        let firedVC = false;
+        function fireVC() {
+          if (firedVC) return;
+          firedVC = true;
+          try {
+            if (window.DR_HAGER_CONFIG.metaPixelId && typeof window.fbq === 'function') {
+              window.fbq('track', 'ViewContent', {
+                content_ids: ['bundle', 'soft-20', 'medium-40', 'hard-60'],
+                content_type: 'product',
+                content_name: 'قسم المنتجات',
+                value: 600,
+                currency: 'EGP'
+              });
+            }
+          } catch (e) {}
+        }
+        const secVC = document.getElementById('products');
+        if (!secVC || !('IntersectionObserver' in window)) { fireVC(); return; }
+        const ioVC = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { fireVC(); ioVC.disconnect(); } });
+        }, { threshold: 0.25 });
+        ioVC.observe(secVC);
+      })();
 
       // Init
       renderProducts();
