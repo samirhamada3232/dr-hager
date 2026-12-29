@@ -14,12 +14,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dr Hager — المقشر الكريستالي للوجه والجسم" />
   <meta name="twitter:description" content="3 تركيزات مدروسة (20% / 40% / 60%) مع متابعة مجانية من دكتورة وتوصيل لكل محافظات مصر." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D4A3E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F8F9F5' font-family='Georgia,serif' font-size='26' font-weight='600'%3EDH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -47,7 +47,7 @@
           },
           fontFamily: {
             arabic: ['Cairo', 'sans-serif'],
-            brand: ['Playfair Display', 'serif'],
+            brand: ['Cormorant Garamond', 'Georgia', 'serif'],
           }
         }
       }
@@ -126,6 +126,7 @@
         transition: none;
       }
     }
+      .font-brand { font-family: "Cormorant Garamond", Georgia, serif; font-feature-settings: "liga" 1, "kern" 1; }
   </style>
 </head>
 <body class="bg-porcelain text-ink antialiased selection:bg-eucalyptus selection:text-sage-dark">
@@ -165,16 +166,15 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-40 glass-nav border-b border-sage/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
       <!-- Mobile Menu Button -->
-      <button id="open-menu-btn" type="button" aria-label="فتح القائمة" class="lg:hidden p-2 -mr-2 rounded-xl text-sage hover:bg-eucalyptus/60 transition">
+      <button id="open-menu-btn" type="button" aria-label="فتح القائمة" class="lg:hidden p-2 -mr-2 rounded-xl text-sage hover:bg-eucalyptus/60 transition shrink-0">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
 
       <!-- Brand Wordmark -->
-      <a href="index.html" class="flex flex-col items-center leading-none group shrink-0" aria-label="Dr Hager — الصفحة الرئيسية">
-        <span class="font-brand text-xl sm:text-2xl font-semibold tracking-[0.06em] text-sage group-hover:text-sage-dark transition whitespace-nowrap" dir="ltr">Dr Hager</span>
-        <span class="text-[7.5px] sm:text-[9px] tracking-[0.16em] text-sandgold-dark font-bold uppercase mt-1 whitespace-nowrap" dir="ltr">BODY SERUMS &amp; SCRUBS</span>
+      <a href="index.html" style="transform: translateX(-50%)" class="absolute left-1/2 lg:static lg:left-auto lg:transform-none flex items-center justify-center leading-none group shrink-0" aria-label="Dr Hager — الصفحة الرئيسية">
+        <img src="images/logo.png" alt="Dr Hager" class="h-7 sm:h-8 w-auto" />
       </a>
 
       <!-- Desktop Navigation -->
@@ -207,9 +207,8 @@
     <div id="mobile-menu-backdrop" class="absolute inset-0 bg-sage-dark/40 backdrop-blur-sm"></div>
     <div id="mobile-menu-panel" class="relative w-80 max-w-[85vw] h-full bg-porcelain shadow-2xl p-6 flex flex-col">
       <div class="flex items-center justify-between pb-5 border-b border-sage/10">
-        <a href="index.html" class="flex flex-col leading-none" aria-label="Dr Hager — الصفحة الرئيسية">
-          <span class="font-brand text-xl font-semibold tracking-[0.08em] text-sage hover:text-sage-dark transition" dir="ltr">Dr Hager</span>
-          <span class="text-[9px] tracking-[0.2em] text-sandgold-dark font-semibold mt-1" dir="ltr">BODY SERUMS &amp; SCRUBS</span>
+        <a href="index.html" class="flex items-center leading-none" aria-label="Dr Hager — الصفحة الرئيسية">
+          <img src="images/logo.png" alt="Dr Hager" class="h-7 w-auto" />
         </a>
         <button id="close-menu-btn" type="button" aria-label="إغلاق القائمة" class="w-9 h-9 rounded-full bg-eucalyptus/70 text-sage flex items-center justify-center hover:bg-eucalyptus transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -240,8 +239,8 @@
   <main id="top">
     <!-- Hero Section (Mobile-First Luxury Campaign) -->
     <section class="relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-10 lg:pt-12 lg:pb-16">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-5 lg:pt-10 lg:pb-12">
+        <div class="grid lg:grid-cols-12 gap-4 lg:gap-10 items-center">
           <!-- Visual FIRST on mobile so first screen screams luxury feminine peeling -->
           <div class="lg:col-span-6 order-1 lg:order-2 relative">
             <div class="relative rounded-[1.75rem] sm:rounded-[2rem] overflow-hidden shadow-2xl shadow-sage/15 border border-white bg-eucalyptus-soft">
@@ -268,7 +267,7 @@
           </div>
 
           <!-- Copy Column -->
-          <div class="lg:col-span-6 order-2 lg:order-1 space-y-4 sm:space-y-5 text-center lg:text-right">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-2 sm:space-y-4 text-center lg:text-right">
             <div class="inline-flex items-center gap-2 bg-eucalyptus/90 border border-sage/10 text-sage text-[11px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full">
               <span class="w-2 h-2 rounded-full bg-sandgold shrink-0"></span>
               <span>سيروم التقشير الكريستالي للوجه والجسم</span>
@@ -296,7 +295,7 @@
             </div>
 
             <!-- Compact Value Strip -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 border-t border-sage/10 max-w-lg mx-auto lg:mx-0">
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-2 border-t border-sage/10 max-w-lg mx-auto lg:mx-0">
               <div>
                 <div class="text-base sm:text-xl font-extrabold text-sage">10 أيام</div>
                 <div class="text-[10px] sm:text-xs text-ink-muted mt-0.5">لاكتمال النتيجة</div>
@@ -318,41 +317,41 @@
     <!-- Trust Marquee Strip -->
     <section class="bg-eucalyptus/60 border-y border-sage/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-          <div class="flex items-start gap-3 h-full">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-porcelain text-sage flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="truck" class="w-5 h-5"></i>
             </div>
-            <div class="min-w-0">
-              <div class="text-sm font-bold text-sage leading-snug">شحن لكل المحافظات</div>
-              <div class="text-[11px] text-ink-muted leading-snug mt-0.5">توصيل خلال 3 لـ 4 أيام عمل</div>
+            <div>
+              <div class="text-sm font-bold text-sage">شحن لكل المحافظات</div>
+              <div class="text-[11px] text-ink-muted">توصيل خلال 3 لـ 4 أيام عمل</div>
             </div>
           </div>
-          <div class="flex items-start gap-3 h-full">
+          <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-porcelain text-sage flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="wallet" class="w-5 h-5"></i>
             </div>
-            <div class="min-w-0">
-              <div class="text-sm font-bold text-sage leading-snug">دفع مرن وآمن</div>
-              <div class="text-[11px] text-ink-muted leading-snug mt-0.5">عند الاستلام • إنستاباي • فودافون كاش</div>
+            <div>
+              <div class="text-sm font-bold text-sage">دفع مرن وآمن</div>
+              <div class="text-[11px] text-ink-muted">عند الاستلام • إنستاباي • فودافون كاش</div>
             </div>
           </div>
-          <div class="flex items-start gap-3 h-full">
+          <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-porcelain text-sage flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
             </div>
-            <div class="min-w-0">
-              <div class="text-sm font-bold text-sage leading-snug">ضمان استرجاع <span class="whitespace-nowrap">14 يوم</span></div>
-              <div class="text-[11px] text-ink-muted leading-snug mt-0.5">وفق سياسة الاستبدال والاسترجاع</div>
+            <div>
+              <div class="text-sm font-bold text-sage">ضمان استرجاع <span class="whitespace-nowrap">14&nbsp;يوم</span></div>
+              <div class="text-[11px] text-ink-muted">وفق سياسة الاستبدال والاسترجاع</div>
             </div>
           </div>
-          <div class="flex items-start gap-3 h-full">
+          <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-porcelain text-sage flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="tag" class="w-5 h-5"></i>
             </div>
-            <div class="min-w-0">
-              <div class="text-sm font-bold text-sage leading-snug">خصم ١٠٪ على أول طلب</div>
-              <div class="text-[11px] text-ink-muted leading-snug mt-0.5">كود FIRST10</div>
+            <div>
+              <div class="text-sm font-bold text-sage">خصم ١٠٪ على أول طلب</div>
+              <div class="text-[11px] text-ink-muted"><span class="whitespace-nowrap">كود FIRST10</span></div>
             </div>
           </div>
         </div>
@@ -825,9 +824,8 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-porcelain/10">
         <!-- Brand -->
         <div class="space-y-3">
-          <a href="index.html" class="flex flex-col leading-none" aria-label="Dr Hager — الصفحة الرئيسية">
-            <span class="font-brand text-2xl font-semibold tracking-[0.08em] text-porcelain hover:text-sandgold transition" dir="ltr">Dr Hager</span>
-            <span class="text-[10px] tracking-[0.22em] text-sandgold font-semibold mt-1" dir="ltr">BODY SERUMS &amp; SCRUBS</span>
+          <a href="index.html" class="inline-flex items-center leading-none" aria-label="Dr Hager — الصفحة الرئيسية">
+            <img src="images/logo-light.png" alt="Dr Hager" class="h-8 w-auto" />
           </a>
           <p class="text-xs text-eucalyptus/80 leading-relaxed max-w-xs">
             المقشر الكريستالي Double Duplex Peeling Serum — مناسب لمعظم أنواع البشرة مع إرشاد ومتابعة طبية لاختيار التركيز الصحيح.
@@ -952,7 +950,6 @@
           <span class="text-ink-muted font-semibold">الشحن</span>
           <span id="cart-shipping-note" class="text-sage font-bold">75 – 110 ج.م (حسب المحافظة)</span>
         </div>
-        <p class="text-[11px] text-ink-muted">الشحن مجاني فوق ٧٠٠ ج.م</p>
         <div class="flex items-center justify-between text-base">
           <span class="font-bold text-ink">الإجمالي</span>
           <span id="cart-total" class="font-extrabold text-xl text-sage">0 ج.م</span>
@@ -1178,6 +1175,11 @@
     </div>
   </div>
 
+  <!-- Back to top -->
+  <button id="back-to-top" type="button" aria-label="الرجوع لأعلى الصفحة" class="hidden fixed left-4 bottom-36 sm:left-6 sm:bottom-24 z-30 w-11 h-11 rounded-full bg-porcelain/95 backdrop-blur-md text-sage border border-sage/20 shadow-lg shadow-sage/15 items-center justify-center transition hover:bg-sage hover:text-porcelain hover:border-sage">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
   <!-- Floating Quick WhatsApp Consultation Button -->
   <a href="https://wa.me/201279459226?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Dr%20Hager%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener" aria-label="استشارة واتساب" class="fixed bottom-20 left-4 sm:bottom-6 sm:left-6 z-30 w-12 h-12 rounded-full bg-sage hover:bg-sage-dark text-porcelain shadow-xl shadow-sage/25 flex items-center justify-center border border-sandgold/40 transition hover:scale-105">
     <i data-lucide="message-circle" class="w-5 h-5 text-sandgold"></i>
@@ -1359,7 +1361,7 @@
       const INFO_MODALS = {
         about: {
           title: 'من نحن',
-          html: '<p><strong>Dr Hager — BODY SERUMS &amp; SCRUBS</strong> علامة متخصصة في حلول تقشير وتجديد بشرة الجسم والوجه بتركيبات أحماض متوازنة مدعومة بالكولاجين.</p><p>بنقدملك المقشر الكريستالي Double Duplex Peeling Serum في 3 تركيزات مدروسة (20% و40% و60%) مع متابعة مجانية من دكتورة عشان تضمني إنك بتستخدمي الدرجة الصح للمنطقة الصح.</p>'
+          html: '<p><strong class="font-brand tracking-[0.05em]" dir="ltr">Dr Hager</strong> علامة متخصصة في حلول تقشير وتجديد بشرة الجسم والوجه بتركيبات أحماض متوازنة مدعومة بالكولاجين.</p><p>بنقدملك المقشر الكريستالي Double Duplex Peeling Serum في 3 تركيزات مدروسة (20% و40% و60%) مع متابعة مجانية من دكتورة عشان تضمني إنك بتستخدمي الدرجة الصح للمنطقة الصح.</p>'
         },
         contact: {
           title: 'تواصل معنا',
@@ -1412,7 +1414,6 @@
         return gov && SHIPPING_RATES[gov] ? SHIPPING_RATES[gov] : 0;
       }
 
-      const FREE_SHIPPING_MIN = 700;
       let appliedCoupon = '';
 
       function getCouponDiscount(sub) {
@@ -1424,8 +1425,7 @@
         const disc = getCouponDiscount(sub);
         const govEl = document.getElementById('c-gov');
         const govSelected = !!(govEl && govEl.value);
-        const freeShip = sub >= FREE_SHIPPING_MIN;
-        const ship = freeShip ? 0 : getSelectedShipping();
+        const ship = getSelectedShipping();
         const subEl = document.getElementById('checkout-subtotal');
         const shipEl = document.getElementById('checkout-shipping');
         const totEl = document.getElementById('checkout-total');
@@ -1437,8 +1437,7 @@
           else { discRow.classList.add('hidden'); discRow.classList.remove('flex'); }
         }
         if (shipEl) {
-          if (freeShip) shipEl.textContent = 'مجاني';
-          else if (govSelected) shipEl.textContent = `${ship} ج.م`;
+          if (govSelected) shipEl.textContent = `${ship} ج.م`;
           else shipEl.textContent = 'اختاري المحافظة';
         }
         if (totEl) totEl.textContent = `${sub - disc + ship} ج.م`;
@@ -1645,7 +1644,7 @@
         document.getElementById('cart-count-text').textContent = `(${count})`;
         document.getElementById('cart-total').textContent = `${total} ج.م`;
         const shipNote = document.getElementById('cart-shipping-note');
-        if (shipNote) shipNote.textContent = total >= FREE_SHIPPING_MIN ? 'مجاني' : '75 – 110 ج.م (حسب المحافظة)';
+        if (shipNote) shipNote.textContent = '75 – 110 ج.م (حسب المحافظة)';
         updateCheckoutTotals();
 
         const container = document.getElementById('cart-items-container');
@@ -1983,14 +1982,13 @@
         const subRaw = getCartTotal();
         const disc = getCouponDiscount(subRaw);
         const sub = subRaw - disc;
-        const freeShip = subRaw >= FREE_SHIPPING_MIN;
-        const ship = freeShip ? 0 : (SHIPPING_RATES[gov] || 0);
+        const ship = SHIPPING_RATES[gov] || 0;
         const grand = sub + ship;
         const address = document.getElementById('c-address').value.trim();
         const pay = (document.querySelector('input[name="pay"]:checked') || {}).value || 'الدفع عند الاستلام';
         const orderId = 'DH-' + Math.floor(10000 + Math.random() * 90000);
         const itemsText = cart.map((c) => `- ${c.name} (×${c.qty})${c.details ? ' [' + c.details + ']' : ''} = ${c.price * c.qty} ج.م`).join('\n');
-        const message = `طلب جديد من موقع Dr Hager\nرقم الطلب: #${orderId}\n\nالاسم: ${name}\nالموبايل: ${phone}${phone2 ? '\nرقم إضافي: ' + phone2 : ''}\nالمحافظة: ${gov}\nالعنوان: ${address}\nطريقة الدفع: ${pay}\n\nالمنتجات:\n${itemsText}\n\nقيمة المنتجات: ${subRaw} ج.م\n${disc > 0 ? 'خصم (' + appliedCoupon + '): -' + disc + ' ج.م\n' : ''}مصاريف الشحن (${gov}): ${freeShip ? 'مجاني' : ship + ' ج.م'}\nالإجمالي النهائي: ${grand} ج.م${pay === 'إنستاباي / فودافون كاش' ? '\n(سأرسل صورة إيصال التحويل للتأكيد)' : ''}`;
+        const message = `طلب جديد من موقع Dr Hager\nرقم الطلب: #${orderId}\n\nالاسم: ${name}\nالموبايل: ${phone}${phone2 ? '\nرقم إضافي: ' + phone2 : ''}\nالمحافظة: ${gov}\nالعنوان: ${address}\nطريقة الدفع: ${pay}\n\nالمنتجات:\n${itemsText}\n\nقيمة المنتجات: ${subRaw} ج.م\n${disc > 0 ? 'خصم (' + appliedCoupon + '): -' + disc + ' ج.م\n' : ''}مصاريف الشحن (${gov}): ${ship} ج.م\nالإجمالي النهائي: ${grand} ج.م${pay === 'إنستاباي / فودافون كاش' ? '\n(سأرسل صورة إيصال التحويل للتأكيد)' : ''}`;
         window.__lastOrderSummary = message;
         document.getElementById('order-id-display').textContent = '#' + orderId;
         document.getElementById('whatsapp-order-link').href = 'https://wa.me/' + window.DR_HAGER_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
@@ -2114,6 +2112,22 @@
       lucide.createIcons();
       window.__observeReveals = observeScrollReveals;
       observeScrollReveals(document);
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      if (!btn) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function sync() {
+        if (window.scrollY > 400) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+        else { btn.classList.add('hidden'); btn.classList.remove('flex'); }
+      }
+      window.addEventListener('scroll', sync, { passive: true });
+      sync();
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
     })();
   </script>
 </body>
